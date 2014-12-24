@@ -1,8 +1,7 @@
-### This is a step by step guide for deploying Odoo on Ubuntu server 14.04 LTS.
-
+#### This is a step by step guide for deploying Odoo on Ubuntu server 14.04 LTS.
 Assuming you have a clean installation of Ubuntu server 14.04 LTS proceed with the following.
 
-### Upgrade the system
+#### Upgrade the system
 <pre>
 sudo apt-get update
 sudo apt-get dist-upgrade
