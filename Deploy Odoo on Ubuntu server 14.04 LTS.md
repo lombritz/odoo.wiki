@@ -1,7 +1,7 @@
 This is a step by step guide for deploying Odoo on Ubuntu server 14.04 LTS.
 
-I. Do a clean installation of [Ubuntu](http://www.ubuntu.com) on your server.
-II. Turn on the server and execute the next commands in that exact order:
+1. Do a clean installation of [Ubuntu](http://www.ubuntu.com) on your server.
+2. Turn on the server and execute the next commands in that exact order:
     1. sudo apt-get update
     2. sudo apt-get dist-upgrade
     3. sudo reboot
