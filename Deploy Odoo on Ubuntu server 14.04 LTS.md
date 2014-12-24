@@ -1,26 +1,43 @@
-#### This is a step by step guide for deploying Odoo on Ubuntu server 14.04 LTS.
-Assuming you have a clean installation of Ubuntu server 14.04 LTS proceed with the following.
+#### Step by step guide to deploy Odoo 8.0 on Ubuntu server 14.04 LTS.
 
-#### Upgrade the system
+To proceed with this guide you need a clean Ubuntu server 14.04 LTS installation where you wish to deploy Odoo.
+
+#### Upgrade Ubuntu
 <pre>
 sudo apt-get update
 sudo apt-get dist-upgrade
 sudo reboot
 </pre>
 
-    - sudo apt-get install openssh-server
-    - sudo cp /etc/ssh/sshd_config /etc/ssh/sshd_config.factory-defaults
-    - sudo chmod a-w /etc/ssh/sshd_config.factory-defaults
-    - sudo vi /etc/ssh/sshd_config
-    - sudo restart ssh
-    - sudo adduser --system --home=/opt/odoo --group odoo
-    - sudo apt-get install postgresql
-    - sudo su - postgres
-    - createuser --createdb --username postgres --no-createrole --no-superuser --pwprompt odoo
-    - exit
-    - sudo apt-get install python-dateutil python-decorator python-docutils python-feedparser python-gdata python-gevent python-imaging python-jinja2 python-ldap python-libxslt1 python-lxml python-mako python-mock python-openid python-passlib python-psutil python-psycopg2 python-pybabel python-pychart python-pydot python-pyparsing python-pypdf python-reportlab python-requests python-simplejson python-tz python-unittest2 python-vatnumber python-vobject python-werkzeug python-xlwt python-yaml git
-    - wget http://downloads.sourceforge.net/project/wkhtmltopdf/0.12.1/wkhtmltox-0.12.1_linux-trusty-amd64.deb
-    - sudo dpkg -i wkhtmltox-0.12.1_linux-trusty-amd64.deb
+#### Install OpenSSH (optional)
+<pre>
+sudo apt-get install openssh-server
+sudo cp /etc/ssh/sshd_config /etc/ssh/sshd_config.factory-defaults
+sudo chmod a-w /etc/ssh/sshd_config.factory-defaults
+sudo vi /etc/ssh/sshd_config
+sudo restart ssh
+</pre>
+
+#### Install PostgreSQL 9.3
+<pre>
+sudo adduser --system --home=/opt/odoo --group odoo
+sudo apt-get install postgresql
+sudo su - postgres
+createuser --createdb --username postgres --no-createrole --no-superuser --pwprompt odoo
+exit
+</pre>
+
+#### Install Odoo required libraries
+<pre>
+sudo apt-get install python-dateutil python-decorator python-docutils python-feedparser \
+    python-gdata python-gevent python-imaging python-jinja2 python-ldap python-libxslt1 python-lxml \
+    python-mako python-mock python-openid python-passlib python-psutil python-psycopg2 python-pybabel \
+    python-pychart python-pydot python-pyparsing python-pypdf python-reportlab python-requests \
+    python-simplejson python-tz python-unittest2 python-vatnumber python-vobject python-werkzeug \
+    python-xlwt python-yaml git
+wget http://downloads.sourceforge.net/project/wkhtmltopdf/0.12.1/wkhtmltox-0.12.1_linux-trusty-amd64.deb
+sudo dpkg -i wkhtmltox-0.12.1_linux-trusty-amd64.deb
+</pre>
     - sudo su - odoo -s /bin/bash
     - git clone https://www.github.com/lombritz/odoo --depth 1 --branch 8.0 --single-branch .
     - exit
