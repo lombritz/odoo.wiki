@@ -37,7 +37,7 @@ To proceed with this guide you need a clean Ubuntu server 14.04 LTS installation
     sudo chown odoo: /etc/odoo/odoo-server.conf
     sudo chmod 640 /etc/odoo/odoo-server.conf
     sudo vi /etc/odoo/odoo-server.conf
-Edit the file so it looks like this:
+Edit `/etc/odoo/odoo-server.conf` so it looks like this:
 ![example1](https://raw.githubusercontent.com/lombritz/odoo/8.0/wiki/etc_odoo_odoo-server_conf.png)
  ** Remember: db_password should be the same *password* you chose earlier on the install.
 
