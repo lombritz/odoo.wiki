@@ -6,8 +6,6 @@
 
 #### Configure Nginx
 
-    sudo vi 
+<http://www.nkr1ptd.com/2014/11/using-nginx-with-odoo-version-8-on.html>
 
-Source:
-
-<https://www.digitalocean.com/community/tutorials/how-to-install-nginx-on-ubuntu-14-04-lts>
+Source: <http://www.nkr1ptd.com/2014/11/using-nginx-with-odoo-version-8-on.html>
