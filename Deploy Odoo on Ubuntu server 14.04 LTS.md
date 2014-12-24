@@ -38,6 +38,7 @@ To proceed with this guide you need a clean Ubuntu server 14.04 LTS installation
     sudo chmod 640 /etc/odoo/odoo-server.conf
     sudo vi /etc/odoo/odoo-server.conf
 Remember db_password should be the same *password* you chose earlier on the install. Edit `/etc/odoo/odoo-server.conf` so it looks like this:
+
 ![example1](https://raw.githubusercontent.com/lombritz/odoo/8.0/wiki/etc_odoo_odoo-server_conf.png)
 
 #### Configure DAEMON service
@@ -45,7 +46,7 @@ Remember db_password should be the same *password* you chose earlier on the inst
     sudo chown root: /etc/init.d/odoo-server
     sudo chmod 755 /etc/init.d/odoo-server
     sudo vi /etc/init.d/odoo-server
-Edit `/etc/init.d/odoo-server` set DAEMON=/opt/odoo/openerp-server and CONFIG=/etc/odoo/odoo-server.conf and that's it.
+Edit `/etc/init.d/odoo-server` set **DAEMON=/opt/odoo/openerp-server** and **CONFIG=/etc/odoo/odoo-server.conf** and that's it.
 
 #### Configure Logging
     sudo mkdir /var/log/odoo
@@ -67,7 +68,7 @@ Edit `/etc/init.d/odoo-server` set DAEMON=/opt/odoo/openerp-server and CONFIG=/e
 
 Make it look like this:
 
-<div style="width:100%; text-align:center">![Example of postgresql init.d file]()</div>
+![Example of postgresql init.d file](https://raw.githubusercontent.com/lombritz/odoo/8.0/wiki/etc_initd_postgresql.png)
 
     sudo vi /etc/init/odoo-server.conf
 
