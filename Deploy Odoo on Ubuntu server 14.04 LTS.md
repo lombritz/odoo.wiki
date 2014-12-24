@@ -1,83 +1,70 @@
-#### Step by step guide to deploy Odoo 8.0 on Ubuntu server 14.04 LTS.
-
+### Step by step guide to deploy Odoo 8.0 on Ubuntu server 14.04 LTS.
 To proceed with this guide you need a clean Ubuntu server 14.04 LTS installation where you wish to deploy Odoo.
 
 #### Upgrade Ubuntu
-<pre>
-sudo apt-get update
-sudo apt-get dist-upgrade
-sudo reboot
-</pre>
+    sudo apt-get update
+    sudo apt-get dist-upgrade
+    sudo reboot
 
 #### Install OpenSSH (optional)
-<pre>
-sudo apt-get install openssh-server
-sudo cp /etc/ssh/sshd_config /etc/ssh/sshd_config.factory-defaults
-sudo chmod a-w /etc/ssh/sshd_config.factory-defaults
-sudo vi /etc/ssh/sshd_config
-sudo restart ssh
-</pre>
+    sudo apt-get install openssh-server
+    sudo cp /etc/ssh/sshd_config /etc/ssh/sshd_config.factory-defaults
+    sudo chmod a-w /etc/ssh/sshd_config.factory-defaults
+    sudo vi /etc/ssh/sshd_config
+    sudo restart ssh
 
 #### Install PostgreSQL 9.3
-<pre>
-sudo adduser --system --home=/opt/odoo --group odoo
-sudo apt-get install postgresql
-sudo su - postgres
-createuser --createdb --username postgres --no-createrole --no-superuser --pwprompt odoo
-exit
-</pre>
+    sudo apt-get install postgresql
+    sudo su - postgres
+    createuser --createdb --username postgres --no-createrole --no-superuser --pwprompt odoo
+    # You will be prompted for *password* here. Remember the *password* since you'll need it later on.
+    exit
 
-#### Install Odoo required libraries
-<pre>
-sudo apt-get install python-dateutil python-decorator python-docutils python-feedparser \
-    python-gdata python-gevent python-imaging python-jinja2 python-ldap python-libxslt1 python-lxml \
-    python-mako python-mock python-openid python-passlib python-psutil python-psycopg2 python-pybabel \
-    python-pychart python-pydot python-pyparsing python-pypdf python-reportlab python-requests \
-    python-simplejson python-tz python-unittest2 python-vatnumber python-vobject python-werkzeug \
-    python-xlwt python-yaml git
-wget http://downloads.sourceforge.net/project/wkhtmltopdf/0.12.1/wkhtmltox-0.12.1_linux-trusty-amd64.deb
-sudo dpkg -i wkhtmltox-0.12.1_linux-trusty-amd64.deb
-</pre>
-    - sudo su - odoo -s /bin/bash
-    - git clone https://www.github.com/lombritz/odoo --depth 1 --branch 8.0 --single-branch .
-    - exit
-    - sudo mkdir /etc/odoo
-    - sudo cp /opt/odoo/debian/openerp-server.conf /etc/odoo/odoo-server.conf
-    - sudo chown odoo: /etc/odoo/odoo-server.conf
-    - sudo chmod 640 /etc/odoo/odoo-server.conf
-+ Configure Odoo
-    - Backup config file: <pre>sudo cp /etc/odoo/odoo-server.conf /etc/odoo/odoo-server.conf-bln.ORIG</pre>
-    - sudo vi /etc/odoo/odoo-server.conf
-        <pre>
+#### Install Odoo dependencies
+    sudo apt-get install python-dateutil python-decorator python-docutils python-feedparser python-gdata python-gevent python-imaging python-jinja2 python-ldap python-libxslt1 python-lxml python-mako python-mock python-openid python-passlib python-psutil python-psycopg2 python-pybabel python-pychart python-pydot python-pyparsing python-pypdf python-reportlab python-requests python-simplejson python-tz python-unittest2 python-vatnumber python-vobject python-werkzeug python-xlwt python-yaml git
+    wget http://downloads.sourceforge.net/project/wkhtmltopdf/0.12.1/wkhtmltox-0.12.1_linux-trusty-amd64.deb
+    sudo dpkg -i wkhtmltox-0.12.1_linux-trusty-amd64.deb
+
+#### Clone code from Lombritz GIT repo
+    sudo adduser --system --home=/opt/odoo --group odoo
+    sudo su - odoo -s /bin/bash
+    git clone https://www.github.com/lombritz/odoo --depth 1 --branch 8.0 --single-branch .
+    exit
+
+#### Copy configuration and e
+    sudo mkdir /etc/odoo
+    sudo cp /opt/odoo/debian/openerp-server.conf /etc/odoo/odoo-server.conf
+    sudo chown odoo: /etc/odoo/odoo-server.conf
+    sudo chmod 640 /etc/odoo/odoo-server.conf
+    sudo vi /etc/odoo/odoo-server.conf
         db_password = False to the password you chose early on during the install
         addons_path = /opt/odoo/addons
         logfile = /var/log/odoo/odoo-server.log
-        </pre>
 
-+ Configure DAEMON service
-sudo cp /opt/odoo/debian/init /etc/init.d/odoo-server
-sudo vi /etc/init.d/odoo-server
-    DAEMON from /usr/bin to /opt/odoo/openerp-server
-    CONFIG from openerp-server.conf to odoo-server.conf
-    NAME and DESC to Odoo-Server instead of just odoo.
+#### Configure DAEMON service
+    sudo cp /opt/odoo/debian/init /etc/init.d/odoo-server
+    sudo chown root: /etc/init.d/odoo-server
+    sudo chmod 755 /etc/init.d/odoo-server
+    sudo vi /etc/init.d/odoo-server
 
-sudo chown root: /etc/init.d/odoo-server
-sudo chmod 755 /etc/init.d/odoo-server
+Set the values like next:
+    DAEMON=/opt/odoo/openerp-server
+    CONFIG=/etc/odoo/odoo-server.conf
 
-# Configure logging
-sudo mkdir /var/log/odoo
-sudo chown odoo:root /var/log/odoo
+#### Configure logging
+    sudo mkdir /var/log/odoo
+    sudo chown odoo:root /var/log/odoo
 
-# Start the server
-sudo /etc/init.d/odoo-server start
+#### Start the server
+    sudo /etc/init.d/odoo-server start
 
-# Diagnose status
-netstat -a | more
-ps aux | grep odoo
+#### Diagnose status
+    netstat -a | more
+    ps aux | grep odoo
 
-# Reboot machine
-sudo /etc/init.d/odoo-server stop
-sudo reboot
+#### Reboot machine
+    sudo /etc/init.d/odoo-server stop
+    sudo reboot
 
 
 # Do the following modifications and you are ready
@@ -89,7 +76,6 @@ initctl emit starting-postgresql
 initctl emit started-postgresql
 initctl emit stopping-postgresql
 initctl emit stopped-postgresql
-
 
 
 # sudo vi /etc/init/odoo-server.conf with the following content:
