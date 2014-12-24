@@ -6,7 +6,7 @@ Welcome to the Odoo technical wiki
 
 ## How To
 
-- [[Deploy Odoo on Ubuntu server 14.04 LTS|Deploy Odoo on Ubuntu server 14.04 LTS]])
+- [[Deploy Odoo on Ubuntu server 14.04 LTS|Deploy Odoo on Ubuntu server 14.04 LTS]]
 
 ## Useful pull request filters
 
