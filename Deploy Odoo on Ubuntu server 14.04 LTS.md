@@ -1,7 +1,7 @@
 This is a step by step guide for deploying Odoo on Ubuntu server 14.04 LTS.
 
-1. Do a clean installation of [Ubuntu](http://www.ubuntu.com) on your server.
-2. Turn on the server and execute the next commands in that exact order:
++ Do a clean installation of [Ubuntu](http://www.ubuntu.com) on your server.
++ Turn on the server and execute the next commands in that exact order:
     1. sudo apt-get update
     - sudo apt-get dist-upgrade
     - sudo reboot
@@ -25,14 +25,16 @@ This is a step by step guide for deploying Odoo on Ubuntu server 14.04 LTS.
     - sudo cp /opt/odoo/debian/openerp-server.conf /etc/odoo/odoo-server.conf
     - sudo chown odoo: /etc/odoo/odoo-server.conf
     - sudo chmod 640 /etc/odoo/odoo-server.conf
-    - sudo cp /etc/odoo/odoo-server.conf /etc/odoo/odoo-server.conf-bln.ORIG
++ Configure Odoo
+    - Backup config file: <pre>sudo cp /etc/odoo/odoo-server.conf /etc/odoo/odoo-server.conf-bln.ORIG</pre>
     - sudo vi /etc/odoo/odoo-server.conf
         <pre>
         db_password = False to the password you chose early on during the install
         addons_path = /opt/odoo/addons
         logfile = /var/log/odoo/odoo-server.log
         </pre>
-# Configure DAEMON service
+
++ Configure DAEMON service
 sudo cp /opt/odoo/debian/init /etc/init.d/odoo-server
 sudo vi /etc/init.d/odoo-server
     DAEMON from /usr/bin to /opt/odoo/openerp-server
