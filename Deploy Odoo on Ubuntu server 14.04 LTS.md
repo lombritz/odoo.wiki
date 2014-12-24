@@ -37,10 +37,10 @@ To proceed with this guide you need a clean Ubuntu server 14.04 LTS installation
     sudo chown odoo: /etc/odoo/odoo-server.conf
     sudo chmod 640 /etc/odoo/odoo-server.conf
     sudo vi /etc/odoo/odoo-server.conf
-        ![https://raw.githubusercontent.com/lombritz/odoo/8.0/wiki/etc_odoo_odoo-server_conf.png]
         db_password = False to the password you chose early on during the install
         addons_path = /opt/odoo/addons
         logfile = /var/log/odoo/odoo-server.log
+![example1](https://raw.githubusercontent.com/lombritz/odoo/8.0/wiki/etc_odoo_odoo-server_conf.png)
 
 #### Configure DAEMON service
     sudo cp /opt/odoo/debian/init /etc/init.d/odoo-server
