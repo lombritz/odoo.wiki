@@ -59,20 +59,12 @@ Edit `/etc/init.d/odoo-server` set **DAEMON=/opt/odoo/openerp-server** and **CON
     netstat -a | more
     ps aux | grep odoo
 
-#### Reboot machine
-    sudo /etc/init.d/odoo-server stop
-    sudo reboot
-
 #### Hook DAEMON service to system startup
-    sudo vi /etc/init.d/postgresql
-
-Make it look like this:
+Execute `sudo vi /etc/init.d/postgresql` modify the file to add initcl signal events so it look like this:
 
 ![Example of postgresql init.d file](https://raw.githubusercontent.com/lombritz/odoo/8.0/wiki/etc_initd_postgresql.png)
 
-    sudo vi /etc/init/odoo-server.conf
-
-Add the following content:
+Execute `sudo vi /etc/init/odoo-server.conf` and add the following content:
 
     description "Odoo-Server"
     author "Jaime Rojas <jaimitorojas@gmail.com>"
@@ -82,3 +74,7 @@ Add the following content:
     script
         exec /etc/init.d/odoo-server start
     end script
+
+#### Reboot machine
+    sudo /etc/init.d/odoo-server stop
+    sudo reboot
