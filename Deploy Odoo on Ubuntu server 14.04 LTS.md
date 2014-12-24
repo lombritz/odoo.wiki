@@ -51,7 +51,7 @@ Edit `/etc/init.d/odoo-server` set DAEMON=/opt/odoo/openerp-server and CONFIG=/e
     sudo mkdir /var/log/odoo
     sudo chown odoo:root /var/log/odoo
 
-#### Start the server
+#### Start DAEMON service
     sudo /etc/init.d/odoo-server start
 
 #### Diagnose status
@@ -62,10 +62,12 @@ Edit `/etc/init.d/odoo-server` set DAEMON=/opt/odoo/openerp-server and CONFIG=/e
     sudo /etc/init.d/odoo-server stop
     sudo reboot
 
-#### Hook Odoo server to startup
+#### Hook DAEMON service to system startup
     sudo vi /etc/init.d/postgresql
+
 Make it look like this:
-![Example of postgresql init.d file]()
+
+<div style="width:100%; text-align:center">![Example of postgresql init.d file]()</div>
 
     sudo vi /etc/init/odoo-server.conf
 
