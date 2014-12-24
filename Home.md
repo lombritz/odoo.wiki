@@ -4,7 +4,7 @@ Welcome to the Odoo technical wiki
 * [Technical Documentation](https://www.odoo.com/documentation/8.0/)
 * [[GitHub Transition]] summary page.
 
-## Step by step guides
+## How To
 
 - [Deploy Odoo on Ubuntu server 14.04 LTS]([[deploy-on-ubuntu]])
 
