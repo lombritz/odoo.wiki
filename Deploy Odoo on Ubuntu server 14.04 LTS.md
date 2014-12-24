@@ -60,7 +60,7 @@ Edit `/etc/init.d/odoo-server` set **DAEMON=/opt/odoo/openerp-server** and **CON
     ps aux | grep odoo
 
 #### Hook DAEMON service to system startup
-Execute `sudo vi /etc/init.d/postgresql` modify the file to add initcl signal events so it look like this:
+Execute `sudo vi /etc/init.d/postgresql` add `initctl emit {signal}` on each relevant event of the postgresql loading so we can hook up odoo service to this events:
 
 ![Example of postgresql init.d file](https://raw.githubusercontent.com/lombritz/odoo/8.0/wiki/etc_initd_postgresql.png)
 
