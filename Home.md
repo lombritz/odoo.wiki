@@ -4,6 +4,10 @@ Welcome to the Odoo technical wiki
 * [Technical Documentation](https://www.odoo.com/documentation/8.0/)
 * [[GitHub Transition]] summary page.
 
+## Step by step guides
+
+- [Deploy Odoo on Ubuntu server 14.04 LTS]([[Welcome Page]])
+
 ## Useful pull request filters
 
 - [Pull requests assigned to me](https://github.com/pulls/assigned)
