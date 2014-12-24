@@ -2,7 +2,7 @@ This is a step by step guide for deploying Odoo on Ubuntu server 14.04 LTS.
 
 1. Do a clean installation of [Ubuntu](http://www.ubuntu.com) on your server.
 2. Turn on the server and execute the next commands in that exact order:
-    - sudo apt-get update
+    1. sudo apt-get update
     - sudo apt-get dist-upgrade
     - sudo reboot
     - sudo apt-get install openssh-server
