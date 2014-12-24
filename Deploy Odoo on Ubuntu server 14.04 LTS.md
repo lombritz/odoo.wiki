@@ -31,27 +31,23 @@ To proceed with this guide you need a clean Ubuntu server 14.04 LTS installation
     git clone https://www.github.com/lombritz/odoo --depth 1 --branch 8.0 --single-branch .
     exit
 
-#### Copy configuration and e
+#### Configure Odoo server
     sudo mkdir /etc/odoo
     sudo cp /opt/odoo/debian/openerp-server.conf /etc/odoo/odoo-server.conf
     sudo chown odoo: /etc/odoo/odoo-server.conf
     sudo chmod 640 /etc/odoo/odoo-server.conf
     sudo vi /etc/odoo/odoo-server.conf
-Edit `/etc/odoo/odoo-server.conf` so it looks like this:
+Remember db_password should be the same *password* you chose earlier on the install. Edit `/etc/odoo/odoo-server.conf` so it looks like this:
 ![example1](https://raw.githubusercontent.com/lombritz/odoo/8.0/wiki/etc_odoo_odoo-server_conf.png)
- ** Remember: db_password should be the same *password* you chose earlier on the install.
 
 #### Configure DAEMON service
     sudo cp /opt/odoo/debian/init /etc/init.d/odoo-server
     sudo chown root: /etc/init.d/odoo-server
     sudo chmod 755 /etc/init.d/odoo-server
     sudo vi /etc/init.d/odoo-server
+Edit `/etc/init.d/odoo-server` set DAEMON=/opt/odoo/openerp-server and CONFIG=/etc/odoo/odoo-server.conf and that's it.
 
-Set the values like next:
-    DAEMON=/opt/odoo/openerp-server
-    CONFIG=/etc/odoo/odoo-server.conf
-
-#### Configure logging
+#### Configure Logging
     sudo mkdir /var/log/odoo
     sudo chown odoo:root /var/log/odoo
 
@@ -66,30 +62,20 @@ Set the values like next:
     sudo /etc/init.d/odoo-server stop
     sudo reboot
 
+#### Hook Odoo server to startup
+    sudo vi /etc/init.d/postgresql
+Make it look like this:
+![Example of postgresql init.d file]()
 
-# Do the following modifications and you are ready
+    sudo vi /etc/init/odoo-server.conf
 
+Add the following content:
 
-# sudo vi /etc/init.d/postgresql to add the next signals where appropriate:
-
-initctl emit starting-postgresql
-initctl emit started-postgresql
-initctl emit stopping-postgresql
-initctl emit stopped-postgresql
-
-
-# sudo vi /etc/init/odoo-server.conf with the following content:
-
-description "Odoo-Server"
-author "Jaime Rojas <jaimitorojas@gmail.com>"
-
-start on started-postgresql
-stop on stopping-postgresql
-
-respawn
-
-script
-    exec /etc/init.d/odoo-server start
-end script
-
-# EOF
+    description "Odoo-Server"
+    author "Jaime Rojas <jaimitorojas@gmail.com>"
+    start on started-postgresql
+    stop on stopping-postgresql
+    respawn
+    script
+        exec /etc/init.d/odoo-server start
+    end script
