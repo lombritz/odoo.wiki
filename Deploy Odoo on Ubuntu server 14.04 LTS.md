@@ -17,21 +17,21 @@ This is a step by step guide for deploying Odoo on Ubuntu server 14.04 LTS.
     - exit
     - sudo apt-get install python-dateutil python-decorator python-docutils python-feedparser python-gdata python-gevent python-imaging python-jinja2 python-ldap python-libxslt1 python-lxml python-mako python-mock python-openid python-passlib python-psutil python-psycopg2 python-pybabel python-pychart python-pydot python-pyparsing python-pypdf python-reportlab python-requests python-simplejson python-tz python-unittest2 python-vatnumber python-vobject python-werkzeug python-xlwt python-yaml git
     - wget http://downloads.sourceforge.net/project/wkhtmltopdf/0.12.1/wkhtmltox-0.12.1_linux-trusty-amd64.deb
-    16. sudo dpkg -i wkhtmltox-0.12.1_linux-trusty-amd64.deb
-    17. sudo su - odoo -s /bin/bash
-    3. git clone https://www.github.com/lombritz/odoo --depth 1 --branch 8.0 --single-branch .
-    3. exit
-    3. sudo mkdir /etc/odoo
-sudo cp /opt/odoo/debian/openerp-server.conf /etc/odoo/odoo-server.conf
-sudo chown odoo: /etc/odoo/odoo-server.conf
-sudo chmod 640 /etc/odoo/odoo-server.conf
-sudo cp /etc/odoo/odoo-server.conf /etc/odoo/odoo-server.conf-bln.ORIG
-
-sudo vi /etc/odoo/odoo-server.conf
-    db_password = False to the password you chose early on during the install
-    addons_path = /opt/odoo/addons
-    logfile = /var/log/odoo/odoo-server.log
-
+    - sudo dpkg -i wkhtmltox-0.12.1_linux-trusty-amd64.deb
+    - sudo su - odoo -s /bin/bash
+    - git clone https://www.github.com/lombritz/odoo --depth 1 --branch 8.0 --single-branch .
+    - exit
+    - sudo mkdir /etc/odoo
+    - sudo cp /opt/odoo/debian/openerp-server.conf /etc/odoo/odoo-server.conf
+    - sudo chown odoo: /etc/odoo/odoo-server.conf
+    - sudo chmod 640 /etc/odoo/odoo-server.conf
+    - sudo cp /etc/odoo/odoo-server.conf /etc/odoo/odoo-server.conf-bln.ORIG
+    - sudo vi /etc/odoo/odoo-server.conf
+        <pre>
+        db_password = False to the password you chose early on during the install
+        addons_path = /opt/odoo/addons
+        logfile = /var/log/odoo/odoo-server.log
+        </pre>
 # Configure DAEMON service
 sudo cp /opt/odoo/debian/init /etc/init.d/odoo-server
 sudo vi /etc/init.d/odoo-server
