@@ -13,15 +13,16 @@ Generate RSA key
 
 Generate SSL certificate
 
-    sudo openssl req -new -passin pass:odoo -key server.key -out server.csr
-    sudo mv server.key server.temp.key
-
-What's this?
-
     sudo openssl rsa -in server.temp.key -out server.key
     sudo rm server.temp.key
     sudo openssl req -new -key server.key -out server.csr
     sudo openssl x509 -req -days 365 -in server.csr -signkey server.key -out server.crt
+
+Copy certificates to Nginx folder:
+
+    sudo mkdir /etc/nginx/ssl
+    sudo cp server.key /etc/nginx/ssl/server.key
+    sudo cp server.crt /etc/nginx/ssl/server.crt
 
 Add web site configuration to Nginx
 
