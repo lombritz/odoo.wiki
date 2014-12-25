@@ -23,7 +23,6 @@
 
 Next the contents of the file:
 <pre>
--------------------Beginning of odoo.com file-------------------------------
 server {
     listen      10.0.1.43:443 default;
     server_name 10.0.1.43;
@@ -78,7 +77,6 @@ server {
     rewrite ^/.*$ https://$host$request_uri? permanent;
 
 }
--------------------End of odoo.com file-------------------------------
 </pre>
 
 5. Link the configuration file from available directory to enabled directory:
