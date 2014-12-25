@@ -7,18 +7,24 @@
 
 #### Setup Nginx
 
-1. Generate RSA key
+Generate RSA key
+
     sudo openssl genrsa -des3 -passout pass:odoo -out server.temp.key 2048
-2. Generate SSL certificate
+
+Generate SSL certificate
+
     sudo openssl req -new -passin pass:odoo -key server.key -out server.csr
     sudo mv server.key server.temp.key
-3. What's this?
+
+What's this?
+
     sudo openssl rsa -in server.temp.key -out server.key
     sudo rm server.temp.key
     sudo openssl req -new -key server.key -out server.csr
     sudo openssl x509 -req -days 365 -in server.csr -signkey server.key -out server.crt
 
-4. Add web site configuration to Nginx
+Add web site configuration to Nginx
+
     sudo vi /etc/nginx/sites-available/odoo.com
 
 Next the contents of the file:
@@ -79,12 +85,14 @@ server {
 }
 </pre>
 
-5. Link the configuration file from available directory to enabled directory:
+Link the configuration file from available directory to enabled directory:
+
     sudo ln -s /etc/nginx/sites-available/odoo.com /etc/nginx/sites-enabled/odoo.com
 
-6 Edit `sudo vi /etc/odoo/odoo-server.conf` file and set **xmlrpc_interface = 127.0.0.1**.
+Edit `sudo vi /etc/odoo/odoo-server.conf` file and set **xmlrpc_interface = 127.0.0.1**.
 
-7. Reboot both services Odoo and Nginx:
+Reboot both services Odoo and Nginx:
+
     sudo /etc/init.d/odoo-server restart
     sudo /etc/init.d/nginx restart
 
