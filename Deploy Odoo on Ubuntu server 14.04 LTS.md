@@ -23,6 +23,7 @@ To proceed with this guide you need a clean Ubuntu server 14.04 LTS installation
 #### Install Odoo dependencies
     sudo apt-get install python-dateutil python-decorator python-docutils python-feedparser python-gdata python-gevent python-imaging python-jinja2 python-ldap python-libxslt1 python-lxml python-mako python-mock python-openid python-passlib python-psutil python-psycopg2 python-pybabel python-pychart python-pydot python-pyparsing python-pypdf python-reportlab python-requests python-simplejson python-tz python-unittest2 python-vatnumber python-vobject python-werkzeug python-xlwt python-yaml git
     wget http://downloads.sourceforge.net/project/wkhtmltopdf/0.12.2/wkhtmltox-0.12.2_linux-trusty-amd64.deb
+    sudo apt-get install xfonts-utils xfonts-base xfonts-75dpi xfonts-encodings libxfont1 libfontenc1
     sudo dpkg -i wkhtmltox-0.12.2_linux-trusty-amd64.deb
 
 #### Clone code from Lombritz GIT repo
