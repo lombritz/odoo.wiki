@@ -13,8 +13,17 @@ To proceed with this guide you need a clean Ubuntu server 14.04 LTS installation
     sudo vi /etc/ssh/sshd_config
     sudo restart ssh
 
-#### Install PostgreSQL 9.3
+#### Digital Ocean 
+    sudo locale-gen en_US.UTF-8
+    dpkg-reconfigure locales 
+    sudo vi /etc/environment
+        LC_ALL="en_US.UTF-8"
+        LANG="en_US.UTF-8"
+    sudo reboot
+
+#### Install PostgreSQL 9.3    
     sudo apt-get install postgresql
+    sudo pg_createcluster 9.3 main --start
     sudo su - postgres
     createuser --createdb --username postgres --no-createrole --no-superuser --pwprompt odoo
     # You will be prompted for *password* here. Remember the *password* since you'll need it later on.
